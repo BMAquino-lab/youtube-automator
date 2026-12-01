@@ -25,9 +25,11 @@ ASSETS_DIR = os.path.join(WORK_DIR, "assets")
 TEX_DIR = os.path.join(ASSETS_DIR, "textures")
 FONTS_DIR = os.path.join(ASSETS_DIR, "fonts")
 AUDIO_DIR = os.path.join(ASSETS_DIR, "audio")
+CUSTOM_SFX_DIR = os.path.join(ASSETS_DIR, "custom_sfx")
 SCENES_DIR = os.path.join(WORK_DIR, "scenes")
 RENDERS_DIR = os.path.join(WORK_DIR, "renders")
 OUTPUTS_DIR = os.path.join(WORK_DIR, "outputs")
+NLE_PACKS_DIR = os.path.join(WORK_DIR, "nle_packs")
 QA_DIR = os.path.join(WORK_DIR, "qa")
 
 

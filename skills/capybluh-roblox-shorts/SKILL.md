@@ -18,7 +18,9 @@ Retrieve files from this skill using `get_skill_resources(name="capybluh-roblox-
   - `scripts/env_living_room.py` — Signature Capybluh living room set, warm studio daylight, GTAO contact shadows, 9:16 camera (zero wall-bump specks)
   - `scripts/face_engine.py` — Parametric 30fps 2x-supersampled cartoon face renderer (14 presets, smooth morphs, pupil gaze tracking, auto-blinking, animated `)m(` chewing, twitch jitter)
   - `scripts/anim_helpers.py` — Keyframing helpers (`kf_bone`, `kf_obj`, `kf_visibility`, `kf_cam`), impact camera shake (`add_cam_shake`), chewing head-bob (`add_chew_head_bob`)
-  - `scripts/post_and_audio.py` — Tight-kerned black-stroked title pop-ins (`ArchivoBlack`, `0.120 * w`, configurable `font_scale`), translucent `Fredoka-Bold` watermark, 10 copyright-free cartoon Foley SFX + quirky pizzicato BGM with Vine Boom music cutoff, FFmpeg H.264 Shorts encoder
+  - `scripts/post_and_audio.py` — Tight-kerned black-stroked title pop-ins (`ArchivoBlack`, `0.120 * w`, configurable `font_scale`), translucent `Fredoka-Bold` watermark, 10 copyright-free cartoon Foley SFX + quirky pizzicato BGM with Vine Boom music cutoff, FFmpeg H.264 Shorts encoder, and lossless silent-MP4 NLE canvas helpers
+  - `scripts/sfx_library.py` — Real viral SFX & BGM drop-in engine (`assets/custom_sfx/`): FFmpeg multi-format decoder, leading-silence auto-trimmer, multi-variant cycling, BGM ducking + hard punchline cutoff, two-pass linear `-14 LUFS` loudnorm mastering, and lossless `-c:v copy` remux
+  - `scripts/export_nle_pack.py` — One-command DaVinci Resolve (`.fcpxml` v1.9 + color-coded `.edl` markers) & CapCut (lossless zero-audio MP4 + visual beat-guide overlay MP4 + `.md`/`.csv` cue sheets) exporter AND `--mix-sfx` auto-sync CLI
   - `scripts/render_parallel.py` — Core-pinned (`LP_NUM_THREADS=1`), resumable (`--resume`) multi-worker Blender EEVEE renderer
   - `scripts/make_comparison.py` — 3×3 storyboard QA contact sheet & side-by-side comparison grid builder
 - **Complete Reference Episodes & Prop Kits (`scripts/`):**
@@ -91,3 +93,16 @@ To guarantee **ZERO prop floating, ZERO wrist poke-through, and ZERO elbow clipp
 1. Verify stream specs (`1080×1920`, `30/1 fps`, matching video/audio duration) via `ffprobe`.
 2. Watch and listen to the complete finished `.mp4` directly via `view_file`.
 3. Submit the finished `.mp4` to the `capybluh_qa_director` subagent to score all 7 dimensions (including SFX timing and sudden BGM cutoff into the Act 3 Vine Boom). Only deliver the video to the user once it achieves **FINAL PASS (`>= 9.0` average, `>= 8.5` every category, zero visual/audio glitches)**.
+
+### Step 7: Upgrading to Real Viral SFX/BGM or NLE Handoff (DaVinci Resolve / CapCut)
+- **Workflow A — Drop-In Real Viral SFX Auto-Sync (Zero NLE editing):**
+  Drop real `.mp3`/`.wav`/`.m4a`/`.ogg`/`.flac` files into `$WORK_DIR/assets/custom_sfx/` using canonical slot names (`bgm_main`, optional `bgm_act3`, `crinkle`, `foil_rip`, `whoosh`, `pop`, `pop_tiny`, `sparkle`, `crunch`, `chew`, `skeptical`, `air_blast`, `vine_boom`, `eye_twitch`; multi-variants like `chew_1.wav`, `chew_2.wav` and per-episode folders `assets/custom_sfx/<ep>/` supported), then run:
+  ```bash
+  CAPYBLUH_WORKDIR="$WORK_DIR" python3 "$WORK_DIR/studio/export_nle_pack.py" all --mix-sfx
+  ```
+  Automatically trims leading silence, cycles multi-variants, hard-cuts BGM to 0% before Vine Boom #1, masters with two-pass linear `-14 LUFS` loudnorm, and lossless-remuxes (`-c:v copy`) in ~2 seconds. Empty slots cleanly fall back to synthesized Foley.
+- **Workflow B — DaVinci Resolve & CapCut Manual Audio Pack:**
+  ```bash
+  CAPYBLUH_WORKDIR="$WORK_DIR" python3 "$WORK_DIR/studio/export_nle_pack.py" all
+  ```
+  Exports lossless silent `1080×1920` MP4s (`-an -c:v copy`), 1-click Resolve `.fcpxml` v1.9 timelines, color-coded Resolve `.edl` markers, compact `540×960` CapCut visual beat-guide tracks, and frame-exact `.md`/`.csv` cue sheets into `$WORK_DIR/nle_packs/<ep>/`. Custom episodes can pass `--cues-json <cues.json>`.

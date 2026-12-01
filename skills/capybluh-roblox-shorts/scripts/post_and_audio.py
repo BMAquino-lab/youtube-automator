@@ -414,3 +414,38 @@ def encode_mp4(frames_dir: str, wav_path: str, out_mp4: str, fps: int = 30):
     ]
     subprocess.run(cmd, check=True)
     print(f"Encoded final Shorts MP4: {out_mp4}")
+
+
+def encode_silent_mp4(frames_dir: str, out_mp4: str, fps: int = 30):
+    """Encode crisp zero-audio H.264 1080x1920 30fps MP4 canvas for CapCut / DaVinci Resolve."""
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y",
+        "-framerate", str(fps),
+        "-i", os.path.join(frames_dir, "frame_%04d.png"),
+        "-an",
+        "-c:v", "libx264",
+        "-preset", "medium",
+        "-crf", "17",
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        out_mp4,
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"Encoded silent NLE MP4: {out_mp4}")
+
+
+def strip_audio_to_silent_mp4(in_mp4: str, out_mp4: str):
+    """Losslessly strip audio (`-c:v copy -an`) from a rendered MP4 to create an NLE canvas."""
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y", "-v", "error",
+        "-i", in_mp4,
+        "-an",
+        "-c:v", "copy",
+        "-movflags", "+faststart",
+        out_mp4,
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"Exported lossless silent NLE MP4: {out_mp4}")
+
