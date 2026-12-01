@@ -6,7 +6,7 @@ Automated Blender 4.2 LTS 2D-on-3D stickman diorama studio, 20-gate quality assu
 - `blender_studio/` — Modular Blender 4.2 EEVEE Next stickman rig (`cartoon_blender_kit.py`), miniature 3D diorama builder library (`diorama_library.py`), Pillow sprite/infographic generators (`generate_cartoon_faces.py`, `generate_episode_diagrams.py`), and multi-worker JSON renderer (`render_cartoon_episode.py`).
 - `automation/` — ElevenLabs -> `edge-tts` automatic voice failover (`voice_manager.py`), lockfile-safe queue publisher (`publish_next_short.py`), iteration benchmark tracker (`log_iteration.py`), and secret-checked repo sync (`sync_to_github.py`).
 - `uploader/` — Env-configured Playwright desktop Chrome YouTube Studio Shorts uploader (`upload_short.mjs`).
-- `skills/capybluh-roblox-shorts/` — Portable Agent Skill (`SKILL.md`, `references/`, `scripts/`) for producing `@capybluh`-style 3D Roblox Noob YouTube Shorts (`1080×1920 @ 30fps`) with all-quad bendable R6 limbs + 2-bone Arm IK, 14-preset 30fps 2D facial animation engine, procedural Foley/BGM audio, 2-stage QA rubric, and 3 QA-verified reference episodes (Oreo `9.36/10`, Chips `9.39/10`, Burger `9.50/10`).
+- `skills/capybluh-roblox-shorts/` — Portable Agent Skill (`SKILL.md`, `references/`, `scripts/`) for producing `@capybluh`-style 3D Roblox Noob YouTube Shorts (`1080×1920 @ 30fps`) with all-quad bendable R6 limbs + 2-bone Arm IK, 14-preset 30fps 2D facial animation engine, procedural Foley/BGM + real viral SFX auto-sync (`-14 LUFS`), DaVinci Resolve (`.fcpxml`/`.edl`) & CapCut NLE handoff packs, 2-stage QA rubric, and 3 QA-verified reference episodes (Oreo `9.36/10`, Chips `9.39/10`, Burger `9.50/10`).
 
 ## Iteration Benchmarks
 
